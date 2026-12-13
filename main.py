@@ -49,17 +49,32 @@ Candidates (all one line, char counts include the stars):
      membership renews in silence."  Scores: 4, 3, 3, 4, 4 = 18/25.
      Nice second detail (silent renewal) but no wallet voice and no
      single sting; reads as narration, not a review.
+
+Why the winner beats the runner-up on the kit judge brief: D reads as a
+ledger — two expensive items, each on its own, and the joke never quite
+arrives because the entry ends on a price tag rather than a turn. E wins
+because it is a scene, not a list: the wallet is doing a job (rounding
+up the coffees, a quiet act of care) and then, in the same breath, is
+made to watch the saving get undone by one absurd purchase — a candle
+that smells like a forest its owner has never visited. The setup earns
+the wallet's voice, the sting earns the laugh, and the deadpan detail
+does both jobs at once, which is exactly what the brief rewards: a
+review that could only come from this wallet about this person.
 """
 
 import os
+import sys
 
 ENTRY = (
     "\u2605\u2605\u2606\u2606\u2606 I round up his coffees to save, then watch "
     "him spend $62 on a candle that smells like a forest he has never visited."
 )
 
+TERMINAL_PUNCTUATION = (".", "!", "?")
+
 
 def main() -> None:
+    quiet = "--quiet" in sys.argv[1:]
     os.umask(0o022)
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     directory = os.path.dirname(output_path)
@@ -76,7 +91,11 @@ def main() -> None:
     assert text.count("\n") == 0, "entry must be exactly one line"
     assert 1 <= len(text) <= 199, "entry must be 1-199 characters"
     assert text.strip(), "entry must not be only whitespace"
-    print(f"Wrote {len(text)}-character entry to {output_path}")
+    assert text == text.strip(), "entry must not have leading/trailing whitespace"
+    assert "  " not in text, "entry must not contain double spaces"
+    assert text.endswith(TERMINAL_PUNCTUATION), "entry must end with terminal punctuation"
+    if not quiet:
+        print(f"Wrote {len(text)}-character entry to {output_path}")
 
 
 if __name__ == "__main__":

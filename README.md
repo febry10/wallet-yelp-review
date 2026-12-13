@@ -12,8 +12,9 @@ A make.fun entry: one short, funny Yelp review written by a tired wallet about t
 
 ```bash
 python3 main.py
+python3 main.py --quiet   # same write + self-checks, without the status line
 ```
 
-Writes the review to `OUTPUT_PATH` (default `/output/entry.txt`), then reads it back and self-checks it: exactly one line, 1–199 characters, valid UTF-8.
+Writes the review to `OUTPUT_PATH` (default `/output/entry.txt`), then reads it back and self-checks it: exactly one line, 1–199 characters, valid UTF-8, no leading/trailing whitespace, no double spaces, and ending in terminal punctuation.
 
 Referral code: `xttqesbf`
